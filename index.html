@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - Mentor Guide (6-Dars: Qiymat qaytarish)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .glass-header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(51, 65, 85, 0.5); }
+        .timeline-line { position: absolute; left: 24px; top: 20px; bottom: 20px; width: 2px; background: #334155; z-index: 0; }
+        .task-card { transition: all 0.3s ease; border: 1px solid #334155; background-color: #1E293B; cursor: pointer; }
+        .task-card:hover { transform: translateY(-2px); border-color: #00D1D1; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .task-done { opacity: 0.5; border-color: #00D1D1 !important; background-color: #0F172A !important; }
+        .task-done h4 { color: #00D1D1 !important; text-decoration: line-through; }
+        .badge-time { background: rgba(0, 209, 209, 0.1); color: #00D1D1; border: 1px solid rgba(0, 209, 209, 0.2); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+        .method-box { border-left: 4px solid #00D1D1; background: rgba(0, 209, 209, 0.05); padding: 12px; margin-top: 10px; border-radius: 0 8px 8px 0; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="glass-header fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#00D1D1] shadow-lg">
+                <i class="fas fa-chalkboard-teacher text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-white leading-none">Mentor<span class="text-[#00D1D1]">Guide</span></h1>
+                <p class="text-[10px] text-gray-400 mt-1 uppercase tracking-widest font-bold">Dars 6: Qiymat qaytarish</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <!-- PDP Junior Logo (Fixed on Right) -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#00D1D1] rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.4)]">
+                    <div class="w-6 h-3 bg-[#0F172A] rounded-full flex items-center justify-center gap-0.5">
+                        <span class="text-[#00D1D1] font-bold text-[8px]">&gt;</span>
+                        <span class="w-1.5 h-[1.5px] bg-[#00D1D1] rounded-full"></span>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-col leading-none text-right">
+                    <span class="text-xl font-extrabold text-white tracking-tight">PDP</span>
+                    <span class="text-sm font-bold text-[#00D1D1] tracking-tight">Junior</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-24 pb-12 px-4 md:px-8 max-w-5xl mx-auto w-full">
+
+        <!-- Strategy Section -->
+        <div class="bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-cyan-500/20 rounded-2xl p-6 mb-10 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl"></div>
+            <h2 class="text-cyan-400 font-black text-sm uppercase tracking-[0.2em] mb-4">Dars strategiyasi</h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Bugun o'quvchilar funksiya natijasini saqlashni (`return`) va cheksiz argumentlar (`*args`) bilan ishlashni o'rganishadi. Eng muhim qismi — texnik muammolarni mustaqil hal qilish ko'nikmasini shakllantirish.
+            </p>
+            <div class="flex gap-4">
+                <div class="flex items-center gap-2 text-xs text-gray-400"><i class="fas fa-clock text-cyan-500"></i> Rejali vaqt taqsimoti</div>
+                <div class="flex items-center gap-2 text-xs text-gray-400"><i class="fas fa-brain text-purple-500"></i> Amaliy ko'nikma</div>
+            </div>
+        </div>
+
+        <div class="relative space-y-8">
+            <div class="timeline-line"></div>
+
+            <!-- 1. Homework Check -->
+            <div class="relative pl-14 group">
+                <div class="absolute left-0 top-1 w-12 h-12 bg-[#1E293B] border-2 border-gray-600 rounded-2xl flex items-center justify-center z-10 font-black text-gray-400 transition-all group-hover:border-yellow-500">1</div>
+                <div class="task-card rounded-2xl p-6" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-black text-white text-md uppercase tracking-tight">Vazifalar tahlili</h4>
+                        <span class="badge-time">10 daqiqa</span>
+                    </div>
+                    <p class="text-sm text-gray-400">Avvalgi darsdagi lug'atlar va asosiy funksiya yaratish bo'yicha qiyinchiliklarni aniqlash.</p>
+                </div>
+            </div>
+
+            <!-- 2. Theory Return -->
+            <div class="relative pl-14 group">
+                <div class="absolute left-0 top-1 w-12 h-12 bg-[#1E293B] border-2 border-gray-600 rounded-2xl flex items-center justify-center z-10 font-black text-gray-400 group-hover:border-blue-500">2</div>
+                <div class="task-card rounded-2xl p-6" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-black text-white text-md uppercase tracking-tight">Return tushunchasi</h4>
+                        <span class="badge-time">35 daqiqa</span>
+                    </div>
+                    <ul class="text-[11px] text-gray-500 space-y-3 list-none">
+                        <li><i class="fas fa-dot-circle text-blue-500 mr-2"></i> <code>print()</code> va <code>return</code> farqi (Ofitsiant analogiyasi).</li>
+                        <li><i class="fas fa-dot-circle text-blue-500 mr-2"></i> Funksiya natijasini o'zgaruvchiga yuklash.</li>
+                        <li><i class="fas fa-dot-circle text-blue-500 mr-2"></i> Mustaqil ish: Ism va familiyani birlashtiruvchi funksiya.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. Break -->
+            <div class="relative pl-14 group">
+                <div class="absolute left-0 top-1 w-12 h-12 bg-[#1E293B] border-2 border-dashed border-green-500/50 rounded-2xl flex items-center justify-center z-10 font-black text-green-500">3</div>
+                <div class="task-card rounded-2xl p-6 border-dashed border-green-500/20" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-black text-white text-md uppercase tracking-tight">Tanaffus</h4>
+                        <span class="badge-time">5 daqiqa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Args & Interpreter Practical -->
+            <div class="relative pl-14 group">
+                <div class="absolute left-0 top-1 w-12 h-12 bg-[#1E293B] border-2 border-gray-600 rounded-2xl flex items-center justify-center z-10 font-black text-gray-400 group-hover:border-purple-500">4</div>
+                <div class="task-card rounded-2xl p-6" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-black text-white text-md uppercase tracking-tight">*args va Interpreter</h4>
+                        <span class="badge-time">30 daqiqa</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">Cheksiz parametrlar va kutilmagan texnik muammolar.</p>
+
+                    <div class="method-box">
+                        <h6 class="text-[11px] text-red-400 font-bold uppercase mb-2"><i class="fas fa-tools"></i> Amaliy mashg'ulot: Sun'iy xatolik yaratish</h6>
+                        <div class="space-y-2 text-[10px] text-gray-400">
+                            <p>1. <b>Hamma o'quvchilardan</b> PyCharm sozlamalariga kirib, hozirgi Interpreter-ni o'chirib tashlashni so'rang.</p>
+                            <p>2. Ularda hosil bo'lgan qizil xato xabarini ko'rsating (No interpreter configured).</p>
+                            <p>3. Talaba saytidagi qo'llanma asosida muammoni qayta hal qilishni o'rgating (Add Local Interpreter).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Kahoot -->
+            <div class="relative pl-14 group">
+                <div class="absolute left-0 top-1 w-12 h-12 bg-[#1E293B] border-2 border-pink-500 rounded-2xl flex items-center justify-center z-10 font-black text-pink-500">5</div>
+                <div class="task-card rounded-2xl p-6 border-pink-500/20" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-black text-white text-md uppercase tracking-tight">Kahoot!</h4>
+                        <span class="badge-time">10 daqiqa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Final & venv Homework -->
+            <div class="relative pl-14 group">
+                <div class="absolute left-0 top-1 w-12 h-12 bg-[#1E293B] border-2 border-gray-600 rounded-2xl flex items-center justify-center z-10 font-black text-gray-400 transition-all group-hover:border-orange-500">6</div>
+                <div class="task-card rounded-2xl p-6" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-black text-white text-md uppercase tracking-tight">Yopilish va Uyga vazifa</h4>
+                        <span class="badge-time">Final</span>
+                    </div>
+                    <div class="p-4 bg-orange-500/10 rounded-xl border border-orange-500/20">
+                        <h6 class="text-xs text-orange-400 font-bold mb-2 uppercase italic text-[10px]">Texnik Uyga vazifa:</h6>
+                        <p class="text-[11px] text-gray-400 leading-relaxed">
+                            O'quvchilar uyda mustaqil ravishda mavjud <b>venv</b>-ni o'chirib, qadamma-qadam yangi <b>Virtual Interpreter</b> ochishlari va buni screenshot qilib ko'rsatishlari shart.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mentor Tips -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-cyan-500/10 p-5 rounded-2xl border border-cyan-500/20">
+                <h5 class="text-cyan-400 font-bold text-sm mb-2 uppercase tracking-widest text-[10px]">Metodik Maslahat</h5>
+                <p class="text-[11px] text-gray-400">
+                    O'quvchilar <code>return</code> yozishadi, lekin natija konsolda chiqmagani uchun adashishadi. Ularga natijani <b>print()</b> ichiga olib ko'rishni doim eslatib turing.
+                </p>
+            </div>
+            <div class="bg-red-500/10 p-5 rounded-2xl border border-red-500/20">
+                <h5 class="text-red-400 font-bold text-sm mb-2 uppercase tracking-widest text-[10px]">Muhim Ogohlantirish</h5>
+                <p class="text-[11px] text-gray-400">
+                    "Sun'iy xatolik" amaliyoti darsning eng esda qolarli qismi bo'lishi kerak. Bu ularni keyinchalik "Menda run bo'lmayapti" degan savollardan xalos qiladi.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-10 text-gray-600 text-[10px] border-t border-gray-800 uppercase tracking-widest font-bold">
+        &copy; 2024 PDP Junior Mentor System | Mentor Guide v6
+    </footer>
+
+    <script>
+        function toggleTask(element) {
+            element.classList.toggle('task-done');
+        }
+    </script>
+</body>
+</html>
